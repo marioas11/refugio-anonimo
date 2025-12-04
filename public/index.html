@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Refugio anónimo</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="layout">
+        <!-- PANEL IZQUIERDO / AJUSTES -->
+        <aside class="layout-side" id="layoutSide">
+          <div class="side-inner">
+            <div class="side-logo">
+              <div class="logo-dot"></div>
+              <div>
+                <div class="app-title">Refugio anónimo</div>
+                <div class="app-subtitle">Hablar, escuchar, soltar peso.</div>
+              </div>
+              <button
+                id="mobileSideClose"
+                class="icon-btn mobile-only"
+                aria-label="Cerrar ajustes"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div class="side-section">
+              <label class="label" for="aliasInput">
+                ¿Cómo quieres llamarte aquí?
+              </label>
+              <input
+                id="aliasInput"
+                class="input"
+                placeholder="Ej. Luciérnaga"
+              />
+              <p class="side-hint">
+                No uses tu nombre real. Esto es tu refugio anónimo.
+              </p>
+            </div>
+
+            <div class="side-section">
+              <div class="label">¿Qué necesitas hoy?</div>
+              <div class="mode-grid">
+                <button class="mode-card" data-mode="hablar">
+                  <span class="mode-title">Necesito desahogarme</span>
+                  <span class="mode-desc">
+                    Tienes cosas dentro que quieres sacar.
+                  </span>
+                </button>
+                <button class="mode-card" data-mode="escuchar">
+                  <span class="mode-title">Quiero escuchar</span>
+                  <span class="mode-desc">
+                    Estás disponible para sostener a otra persona.
+                  </span>
+                </button>
+                <button class="mode-card" data-mode="ambos">
+                  <span class="mode-title">Un poco de cada</span>
+                  <span class="mode-desc">
+                    Quieres hablar y también puedes escuchar.
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="side-section side-actions">
+              <button
+                id="startChatBtn"
+                class="btn btn-primary full-width"
+                type="button"
+              >
+                Entrar al chat 1 a 1
+              </button>
+              <button
+                id="startWallBtn"
+                class="btn btn-ghost full-width"
+                type="button"
+              >
+                Ir al muro de desahogos
+              </button>
+            </div>
+
+            <div class="side-section">
+              <button
+                id="panicBtn"
+                class="btn btn-danger full-width"
+                type="button"
+              >
+                Cerrar todo y borrar datos
+              </button>
+              <p class="side-hint tiny">
+                El contenido no se guarda en ningún sitio. Este botón limpia
+                aún más tu rastro en este dispositivo.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- PANEL DERECHO / CONTENIDO PRINCIPAL -->
+        <main class="layout-main">
+          <!-- Barra superior móvil -->
+          <div class="mobile-topbar mobile-only">
+            <button
+              id="mobileConfigBtn"
+              class="btn btn-ghost btn-xs"
+              type="button"
+            >
+              ☰ Ajustes
+            </button>
+            <div class="mobile-topbar-title">Refugio anónimo</div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="tabs">
+            <button id="tabIntro" class="tab active" type="button">
+              Inicio
+            </button>
+            <button id="tabChat" class="tab" type="button">Chat 1 a 1</button>
+            <button id="tabWall" class="tab" type="button">Muro</button>
+          </div>
+
+          <!-- PANTALLA INICIO -->
+          <section id="screenIntro" class="screen screen-active">
+            <div class="intro-hero">
+              <h1>Un lugar anónimo para soltar lo que pesa</h1>
+              <p>
+                Aquí puedes desahogarte con alguien al otro lado o simplemente
+                dejar tus pensamientos en el muro, sin cuentas ni historial.
+              </p>
+              <div class="intro-actions">
+                <button
+                  id="introToChatBtn"
+                  class="btn btn-primary"
+                  type="button"
+                >
+                  Entrar al chat 1 a 1
+                </button>
+                <button
+                  id="introToWallBtn"
+                  class="btn btn-ghost"
+                  type="button"
+                >
+                  Ir al muro de desahogos
+                </button>
+              </div>
+            </div>
+
+            <div class="intro-grid">
+              <div class="intro-card">
+                <h3>Anonimato</h3>
+                <p>
+                  No se guardan conversaciones ni posts en bases de datos
+                  externas. Todo vive solo en memoria del servidor.
+                </p>
+              </div>
+              <div class="intro-card">
+                <h3>Sin juicios</h3>
+                <p>
+                  Personas que quieren hablar, escuchar o ambas cosas. Nadie
+                  tiene tu nombre ni tus datos.
+                </p>
+              </div>
+              <div class="intro-card">
+                <h3>Temporal</h3>
+                <p>
+                  Los desahogos del muro se borran solos tras un tiempo. Lo que
+                  hoy pesa, mañana puede pesar menos.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- PANTALLA CHAT -->
+          <section id="screenChat" class="screen">
+            <div class="chat-container">
+              <header class="chat-header">
+                <div class="chat-partner">
+                  <div class="avatar">∞</div>
+                  <div>
+                    <div class="chat-title">Sesión anónima activa</div>
+                    <div class="chat-status">
+                      <span id="statusDot" class="status-dot"></span>
+                      <span id="chatStatusText">
+                        Preparando tu espacio seguro…
+                      </span>
+                    </div>
+                    <div id="chatPartnerInfo" class="chat-partner-info">
+                      <span class="chat-partner-label">
+                        Aún no hay nadie conectado.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="chat-header-actions">
+                  <button
+                    id="newPartnerBtn"
+                    class="btn btn-ghost btn-xs"
+                    type="button"
+                  >
+                    Buscar otra persona
+                  </button>
+                  <button
+                    id="endSessionBtn"
+                    class="btn btn-ghost btn-xs"
+                    type="button"
+                  >
+                    Finalizar sesión
+                  </button>
+                </div>
+              </header>
+
+              <div id="chatBody" class="chat-body"></div>
+
+              <footer class="chat-footer">
+                <div class="chat-input-row">
+                  <textarea
+                    id="messageInput"
+                    class="chat-textarea"
+                    placeholder="Escribe lo que quieras compartir. Pulsa Enter para enviar, Shift+Enter para salto de línea."
+                  ></textarea>
+                  <button
+                    id="sendBtn"
+                    class="btn btn-primary"
+                    type="button"
+                  >
+                    Enviar
+                  </button>
+                </div>
+
+                <div class="chat-extra-row">
+                  <span id="charCounter" class="char-counter">
+                    0 / 500
+                  </span>
+                  <div class="chat-extra-right">
+                    <span id="typingIndicator" class="typing-indicator">
+                      &nbsp;
+                    </span>
+                    <button
+                      id="clearChatBtn"
+                      class="btn btn-ghost btn-xs"
+                      type="button"
+                    >
+                      Borrar chat local
+                    </button>
+                  </div>
+                </div>
+
+                <div id="quickReplies" class="quick-replies">
+                  <button
+                    class="quick-reply-btn"
+                    data-text="Te leo sin juzgarte 👂"
+                  >
+                    Te leo sin juzgarte 👂
+                  </button>
+                  <button
+                    class="quick-reply-btn"
+                    data-text="Es válido lo que sientes 💜"
+                  >
+                    Es válido lo que sientes 💜
+                  </button>
+                  <button
+                    class="quick-reply-btn"
+                    data-text="Gracias por confiar en mí 🙏"
+                  >
+                    Gracias por confiar en mí 🙏
+                  </button>
+                </div>
+
+                <div class="chat-hint">
+                  ⚠️ No compartas datos personales (nombres reales, direcciones,
+                  teléfonos, etc.).
+                </div>
+              </footer>
+            </div>
+          </section>
+
+          <!-- PANTALLA MURO -->
+          <section id="screenWall" class="screen">
+            <div class="wall-container">
+              <div class="wall-header">
+                <div class="wall-header-left">
+                  <div class="wall-title">Muro de desahogos efímeros</div>
+                  <div class="wall-subtitle">
+                    Publica lo que sientes de forma anónima. Las entradas
+                    desaparecen tras un tiempo.
+                  </div>
+                </div>
+                <span class="wall-tag">24h máx · Solo texto</span>
+              </div>
+
+              <!-- Filtros de emoción + orden + solo mis posts -->
+              <div class="wall-filters">
+                <div class="wall-filters-left">
+                  <button
+                    class="wall-filter-btn active"
+                    data-filter="all"
+                    type="button"
+                  >
+                    Todo
+                  </button>
+                  <button
+                    class="wall-filter-btn"
+                    data-filter="triste"
+                    type="button"
+                  >
+                    Tristeza
+                  </button>
+                  <button
+                    class="wall-filter-btn"
+                    data-filter="ansiedad"
+                    type="button"
+                  >
+                    Ansiedad
+                  </button>
+                  <button
+                    class="wall-filter-btn"
+                    data-filter="rabia"
+                    type="button"
+                  >
+                    Rabia
+                  </button>
+                  <button
+                    class="wall-filter-btn"
+                    data-filter="agotado"
+                    type="button"
+                  >
+                    Agotamiento
+                  </button>
+                  <button
+                    class="wall-filter-btn"
+                    data-filter="agradecido"
+                    type="button"
+                  >
+                    Agradecimiento
+                  </button>
+                </div>
+                <div class="wall-filters-right">
+                  <span class="wall-sort-label">Ordenar:</span>
+                  <button
+                    class="wall-filter-btn wall-sort-btn active"
+                    data-sort="recent"
+                    type="button"
+                  >
+                    Recientes
+                  </button>
+                  <button
+                    class="wall-filter-btn wall-sort-btn"
+                    data-sort="support"
+                    type="button"
+                  >
+                    Más apoyos
+                  </button>
+                  <button
+                    class="wall-filter-btn"
+                    id="wallMyPostsBtn"
+                    type="button"
+                  >
+                    Solo mis desahogos
+                  </button>
+                </div>
+              </div>
+
+              <div id="wallBody" class="wall-body"></div>
+
+              <div class="wall-form">
+                <textarea
+                  id="wallTextInput"
+                  class="wall-textarea"
+                  placeholder="Comparte lo que te pesa. No se mostrará tu identidad real. Pulsa Enter para publicar, Shift+Enter para salto de línea."
+                ></textarea>
+
+                <div class="wall-form-row">
+                  <div class="wall-emotion">
+                    <label for="wallEmotionSelect">Etiqueta opcional</label>
+                    <select id="wallEmotionSelect" class="select">
+                      <option value="">Sin etiqueta</option>
+                      <option value="triste">Tristeza</option>
+                      <option value="ansiedad">Ansiedad</option>
+                      <option value="rabia">Rabia / enfado</option>
+                      <option value="agotado">Agotamiento</option>
+                      <option value="agradecido">Agradecimiento</option>
+                    </select>
+                  </div>
+
+                  <div class="wall-form-actions">
+                    <span class="wall-warning">
+                      Evita datos personales. El objetivo es soltar emociones,
+                      no revelar quién eres.
+                    </span>
+                    <button
+                      id="wallPostBtn"
+                      class="btn btn-primary"
+                      type="button"
+                    >
+                      Publicar desahogo
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>
